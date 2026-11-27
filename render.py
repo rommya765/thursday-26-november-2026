@@ -298,6 +298,182 @@ for i, lead in enumerate(LEADS):
         pg.g.line([x + LW + 4, LY, x + LW + 4, LY + LH], fill=RULE, width=1)
 pg.line(18, LY + LH + 6, PAGE_W - 36, INK, 1)
 
+# ------------------------------------------------------- grid card scenes
+# Each grid card carries a small drawn scene in its top band, in the same
+# vector manner as the three lead pictures: flat shapes on the card's own
+# chip background, kept clear of the corner label (top left) and the pill
+# tag (top right). Canvas is the card width by the band height, 191 x 28.
+
+def art_g4(w, h):
+    """Ras Tanura: refinery tower and flare, smoke, a low drone."""
+    t = Image.new("RGB", (w, h), (30, 34, 44))
+    g = ImageDraw.Draw(t)
+    steel = (112, 122, 138)
+    gold = (240, 180, 90)
+    g.line([0, 25, w, 25], fill=(70, 78, 92), width=1)
+    g.rectangle([72, 10, 82, 25], outline=steel, width=1)
+    g.line([72, 14, 82, 20], fill=steel, width=1)
+    g.line([72, 20, 82, 14], fill=steel, width=1)
+    g.rectangle([68, 8, 86, 10], fill=steel)
+    g.rectangle([98, 14, 101, 25], fill=steel)
+    g.ellipse([95, 5, 104, 13], fill=(240, 140, 50))
+    g.ellipse([97, 7, 102, 12], fill=(250, 200, 90))
+    g.ellipse([86, 3, 100, 9], fill=(88, 94, 106))
+    g.ellipse([102, 1, 118, 7], fill=(80, 86, 98))
+    g.rectangle([104, 20, 120, 23], fill=gold)
+    g.line([104, 20, 98, 17], fill=gold, width=1)
+    g.line([120, 20, 126, 17], fill=gold, width=1)
+    g.ellipse([94, 15, 102, 18], outline=gold)
+    g.ellipse([122, 15, 130, 18], outline=gold)
+    return t
+
+
+def art_g5(w, h):
+    """Ukraine: a power pylon and a lightning strike."""
+    t = Image.new("RGB", (w, h), (30, 34, 44))
+    g = ImageDraw.Draw(t)
+    steel = (130, 142, 160)
+    g.line([0, 26, w, 26], fill=(70, 78, 92), width=1)
+    g.line([100, 3, 86, 26], fill=steel, width=2)
+    g.line([100, 3, 114, 26], fill=steel, width=2)
+    g.line([82, 8, 118, 8], fill=steel, width=2)
+    g.line([88, 14, 112, 14], fill=steel, width=2)
+    g.line([90, 14, 110, 8], fill=steel, width=1)
+    g.line([90, 8, 110, 14], fill=steel, width=1)
+    g.polygon([(74, 2), (62, 15), (71, 15), (60, 26)], fill=(240, 180, 90))
+    return t
+
+
+def art_g6(w, h):
+    """Al-Shati: a camp skyline with smoke rising from one block."""
+    t = Image.new("RGB", (w, h), (240, 234, 222))
+    g = ImageDraw.Draw(t)
+    blocks = [(58, 16, 72), (74, 12, 86), (88, 18, 100), (102, 10, 116),
+              (118, 15, 132), (134, 19, 148), (150, 13, 164), (166, 17, 186)]
+    for x0, top, x1 in blocks:
+        g.rectangle([x0, top, x1, 27], fill=(122, 112, 102))
+    g.polygon([(102, 10), (109, 10), (106, 15), (116, 15), (116, 27),
+               (102, 27)], fill=(105, 95, 88))
+    g.ellipse([104, 2, 124, 9], fill=(100, 95, 90))
+    g.ellipse([118, 0, 140, 6], fill=(110, 104, 98))
+    return t
+
+
+def art_g7(w, h):
+    """Kyiv: a ground laser firing up at a jet drone."""
+    t = Image.new("RGB", (w, h), (234, 238, 244))
+    g = ImageDraw.Draw(t)
+    dark = (40, 44, 54)
+    g.rectangle([24, 21, 40, 27], fill=STEEL)
+    g.line([38, 21, 110, 9], fill=RED, width=2)
+    g.line([38, 23, 110, 11], fill=(224, 130, 118), width=1)
+    g.rectangle([110, 6, 126, 10], fill=dark)
+    g.ellipse([102, 3, 110, 6], outline=dark)
+    g.ellipse([126, 3, 134, 6], outline=dark)
+    for dx, dy in [(118, 0), (108, 2), (128, 2), (118, 13)]:
+        g.line([118, 8, dx, dy], fill=GOLD, width=1)
+    g.line([0, 27, w, 27], fill=(170, 176, 186), width=1)
+    return t
+
+
+def art_g8(w, h):
+    """Moscow: headstone bars rising like the toll itself."""
+    t = Image.new("RGB", (w, h), (240, 234, 222))
+    g = ImageDraw.Draw(t)
+    tops = []
+    for i, ht in enumerate([9, 11, 13, 15, 18, 20]):
+        x = 52 + i * 11
+        top = 27 - ht
+        tops.append((x + 4, top - 2))
+        g.rectangle([x, top, x + 9, 27], fill=(108, 105, 100))
+        g.ellipse([x, top - 4, x + 9, top + 4], fill=(108, 105, 100))
+    g.line(tops, fill=DARKRED, width=2)
+    g.line([40, 27, w, 27], fill=(170, 162, 148), width=1)
+    return t
+
+
+def art_g9(w, h):
+    """Honiara: an island, a palm and two small flags."""
+    t = Image.new("RGB", (w, h), (232, 240, 238))
+    g = ImageDraw.Draw(t)
+    green = (75, 125, 90)
+    g.line([30, 24, 175, 24], fill=(59, 144, 184), width=1)
+    g.ellipse([58, 16, 150, 32], fill=green)
+    g.line([70, 16, 70, 4], fill=(90, 90, 90), width=1)
+    g.rectangle([70, 4, 80, 9], fill=GOLD)
+    g.line([112, 17, 112, 5], fill=(90, 90, 90), width=1)
+    g.rectangle([112, 5, 122, 10], fill=TEAL)
+    g.line([97, 17, 93, 6], fill=(110, 85, 55), width=2)
+    for x1, y1 in [(80, 2), (86, 1), (100, 1), (106, 3), (78, 8), (108, 9)]:
+        g.line([93, 6, x1, y1], fill=green, width=2)
+    return t
+
+
+def art_g10(w, h):
+    """Tiangong: a station module, solar wings, an orbit arc, stars."""
+    t = Image.new("RGB", (w, h), (30, 30, 58))
+    g = ImageDraw.Draw(t)
+    for sx, sy in [(20, 4), (36, 12), (52, 3), (150, 3), (24, 20), (44, 22)]:
+        g.ellipse([sx, sy, sx + 2, sy + 2], fill=(235, 235, 240))
+    g.arc([30, -14, 180, 34], 20, 160, fill=(240, 200, 90), width=1)
+    g.rectangle([36, 9, 56, 21], fill=(70, 90, 160))
+    g.rectangle([104, 9, 124, 21], fill=(70, 90, 160))
+    for px in (43, 50, 111, 118):
+        g.line([px, 9, px, 21], fill=(50, 66, 120), width=1)
+    g.rectangle([58, 11, 102, 19], fill=(205, 205, 215))
+    g.rectangle([76, 9, 82, 21], fill=(150, 150, 160))
+    return t
+
+
+def art_g11(w, h):
+    """Washington: stacked cargo crates, one stencilled with a %."""
+    t = Image.new("RGB", (w, h), (232, 240, 238))
+    g = ImageDraw.Draw(t)
+    wood, edge = (156, 124, 82), (110, 84, 50)
+    g.rectangle([56, 7, 108, 27], fill=wood, outline=edge, width=1)
+    g.line([56, 7, 108, 27], fill=edge, width=1)
+    g.line([56, 27, 108, 7], fill=edge, width=1)
+    g.text((70, 9), "%", font=F(SERIF_B, 17), fill=(247, 242, 230))
+    g.rectangle([110, 16, 140, 27], fill=(146, 114, 74), outline=edge, width=1)
+    g.rectangle([143, 20, 172, 27], fill=(136, 104, 66), outline=edge, width=1)
+    return t
+
+
+def art_g12(w, h):
+    """Hormuz: two tanker hulls on a wave line, one of them afire."""
+    t = Image.new("RGB", (w, h), (30, 34, 44))
+    g = ImageDraw.Draw(t)
+    for wx in range(6, w - 12, 16):
+        g.arc([wx, 23, wx + 14, 29], 0, 180, fill=(90, 140, 160), width=1)
+    g.polygon([(48, 20), (104, 20), (98, 26), (54, 26)], fill=(150, 60, 50))
+    g.rectangle([58, 16, 92, 20], fill=(120, 110, 100))
+    g.rectangle([84, 11, 92, 16], fill=(200, 200, 205))
+    g.ellipse([64, 8, 74, 16], fill=(240, 140, 50))
+    g.ellipse([67, 10, 75, 17], fill=(250, 200, 90))
+    g.ellipse([76, 4, 92, 10], fill=(88, 94, 106))
+    g.polygon([(112, 22), (160, 22), (155, 27), (117, 27)], fill=(140, 55, 45))
+    g.rectangle([120, 19, 148, 22], fill=(110, 100, 92))
+    return t
+
+
+def art_g13(w, h):
+    """Dhaka: a garment factory and the rising wage arrow."""
+    t = Image.new("RGB", (w, h), (232, 240, 238))
+    g = ImageDraw.Draw(t)
+    wall = (138, 128, 118)
+    g.line([20, 24, 52, 13], fill=TEAL, width=3)
+    g.polygon([(52, 13), (43, 12), (47, 19)], fill=TEAL)
+    g.rectangle([60, 10, 120, 27], fill=wall)
+    for x in range(60, 120, 11):
+        g.polygon([(x, 10), (x + 11, 10), (x + 11, 4)], fill=wall)
+    g.rectangle([112, 3, 118, 10], fill=(120, 110, 100))
+    for wy in (14, 21):
+        for wx in range(64, 114, 9):
+            g.rectangle([wx, wy, wx + 4, wy + 3], fill=(225, 220, 205))
+    g.line([56, 27, w, 27], fill=(170, 176, 168), width=1)
+    return t
+
+
 # ------------------------------------------------------------------ the grid of ten
 GRID = [
     dict(n=4, place="Ras Tanura", beat="War", region="MID. EAST", tagk="CLAIM",
@@ -342,13 +518,18 @@ GRID = [
          body="Wage board sets Tk 17,000 a month, up from Tk 12,500, after weeks of protests."),
 ]
 
+_GRID_ART = {4: art_g4, 5: art_g5, 6: art_g6, 7: art_g7, 8: art_g8,
+             9: art_g9, 10: art_g10, 11: art_g11, 12: art_g12, 13: art_g13}
+for _m in GRID:
+    _m["art"] = _GRID_ART[_m["n"]]
+
 GY, GW, GH = 598, 191, 98
 for idx, m in enumerate(GRID):
     col, row = idx % 5, idx // 5
     x = 18 + col * (GW + 8)
     y = GY + row * (GH + 10)
-    pg.box(x, y, GW, 28, m["chipbg"])
-    pg.txt(x + 8, y + 5, m["chip"], F(SERIF_B, 15), m["chipfg"])
+    pg.im.paste(m["art"](GW, 28), (x, y))
+    pg.txt(x + 6, y + 3, m["chip"], F(SANS_B, 9), m["chipfg"])
     _pw = pg.wide(m["tagk"], F(SANS_B, 10)) + 12
     pg.pill(x + GW - _pw - 4, y + 6, m["tagk"], m["tagk"])
     pg.badge(x + 2, y + 33, m["n"], REGION_INK[m["region"]], r=8)
