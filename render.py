@@ -4,8 +4,8 @@ render.py -- the drawing program behind entry.png for 26 November 2026.
 
 One page, one day: Thursday 26 November 2026 as a newspaper front page.
 A navy dateline bar, a serif masthead naming the day, six big numbers,
-a region bar, an at-a-glance strip, three illustrated lead stories, a
-grid of eight more, a dotted world map with pins, an index of the rest,
+a region bar, a strip of the day in UTC, three illustrated lead stories,
+a grid of ten more, a dotted world map with pins, an index of the rest,
 a date-check box and a sourcing note. Pillow draws every element from
 the tables in this file; nothing is fetched and nothing is random, so
 re-running produces the same page.
@@ -43,7 +43,8 @@ REGION_INK = {
     "EUROPE": (47, 96, 139),
     "N. AMERICA": (178, 47, 37),
     "AFRICA": (198, 139, 17),
-    "ASIA": (122, 75, 159),
+    "S. ASIA": (122, 75, 159),
+    "E. ASIA": (70, 90, 160),
     "MID. EAST": (27, 108, 94),
     "OCEANIA": (59, 144, 184),
     "S. AMERICA": (75, 125, 90),
@@ -127,7 +128,7 @@ pg = Page()
 # ------------------------------------------------------------------ dateline
 pg.box(0, 0, PAGE_W, 34, NAVY)
 pg.txt(18, 9, "T H E   W O R L D   I N   O N E   D A Y", F(SANS_B, 14), (255, 255, 255))
-_rhs = "34 STORIES · 8 REGIONS · EVERY ONE FIRST REPORTED ON THU 26 NOV 2026"
+_rhs = "40 STORIES · 9 REGIONS · EVERY ONE FIRST REPORTED ON THU 26 NOV 2026"
 _f = F(SANS_B, 11)
 pg.txt(PAGE_W - 18 - pg.wide(_rhs, _f), 11, _rhs, _f, (214, 222, 235))
 
@@ -160,8 +161,9 @@ for i, (big, cap, ink) in enumerate(NUMBERS):
 pg.line(18, 262, PAGE_W - 36, RULE, 1)
 
 # ------------------------------------------------------------------ region bar
-BAR = [("EUROPE", 5), ("N. AMERICA", 7), ("AFRICA", 3), ("ASIA", 9),
-       ("MID. EAST", 6), ("OCEANIA", 1), ("S. AMERICA", 2), ("WORLD & SPACE", 1)]
+BAR = [("S. ASIA", 9), ("N. AMERICA", 8), ("EUROPE", 6), ("MID. EAST", 6),
+       ("AFRICA", 4), ("E. ASIA", 3), ("S. AMERICA", 2), ("OCEANIA", 1),
+       ("WORLD & SPACE", 1)]
 bx = 18
 _total = sum(v for _, v in BAR)
 for name, v in BAR:
@@ -174,14 +176,14 @@ for name, v in BAR:
 
 # ------------------------------------------------------------------ at a glance
 pg.box(18, 294, PAGE_W - 36, 24, SHADE)
-pg.txt(26, 301, "THE DAY AT A GLANCE", F(SANS_B, 10), DARKRED)
-GLANCE = ["New York \u2014 parade off, storm", "Mumbai \u2014 18 years on",
-          "Geneva \u2014 Game 3, level 1\u20131", "Ras Tanura \u2014 refinery claim",
-          "Hormuz \u2014 mines hit tankers", "Kyiv \u2014 laser first"]
+pg.txt(26, 301, "THE DAY IN UTC", F(SANS_B, 10), DARKRED)
+GLANCE = ["00:00 Thanksgiving begins (US)", "06:00 Delhi: Constitution Day",
+          "13:30 Parade due to step off", "14:00 Chess Game 3, Geneva",
+          "15:00 NYC wind warning", "23:00 40 stories filed"]
 gx = 168
 for item in GLANCE:
-    pg.txt(gx, 301, item, F(SANS, 10), BODY)
-    gx += pg.wide(item, F(SANS, 10)) + 14
+    pg.txt(gx, 302, item, F(SANS, 9), BODY)
+    gx += pg.wide(item, F(SANS, 9)) + 14
 
 
 # ------------------------------------------------------------------ lead art
@@ -237,20 +239,20 @@ def art_chess(w, h):
     """Board corner, two kings, and the 1-1 score chip."""
     t = Image.new("RGB", (w, h), (24, 26, 34))
     g = ImageDraw.Draw(t)
-    sq = 24
+    sq = 23
     for r in range(4):
         for c in range(7):
             ink = (226, 214, 188) if (r + c) % 2 == 0 else (94, 74, 54)
-            g.rectangle([14 + c * sq, 10 + r * sq, 14 + (c + 1) * sq, 10 + (r + 1) * sq], fill=ink)
+            g.rectangle([14 + c * sq, 8 + r * sq, 14 + (c + 1) * sq, 8 + (r + 1) * sq], fill=ink)
     # white king
-    g.rectangle([196, 52, 228, 104], fill=(238, 234, 224))
-    g.rectangle([204, 38, 220, 54], fill=(238, 234, 224))
-    g.rectangle([209, 24, 215, 40], fill=(238, 234, 224))
-    g.rectangle([203, 30, 221, 36], fill=(238, 234, 224))
+    g.rectangle([196, 46, 228, 98], fill=(238, 234, 224))
+    g.rectangle([204, 32, 220, 48], fill=(238, 234, 224))
+    g.rectangle([209, 18, 215, 34], fill=(238, 234, 224))
+    g.rectangle([203, 24, 221, 30], fill=(238, 234, 224))
     # black king
-    g.rectangle([248, 58, 278, 104], fill=(38, 38, 46), outline=(150, 150, 160))
-    g.rectangle([255, 45, 271, 60], fill=(38, 38, 46), outline=(150, 150, 160))
-    g.rectangle([260, 32, 266, 48], fill=(38, 38, 46), outline=(150, 150, 160))
+    g.rectangle([248, 52, 278, 98], fill=(38, 38, 46), outline=(150, 150, 160))
+    g.rectangle([255, 39, 271, 54], fill=(38, 38, 46), outline=(150, 150, 160))
+    g.rectangle([260, 26, 266, 42], fill=(38, 38, 46), outline=(150, 150, 160))
     g.rectangle([0, h - 24, 118, h - 4], fill=STEEL)
     g.text((10, h - 19), "GAME 3 TODAY", font=F(SANS_B, 10), fill=(255, 255, 255))
     return t
@@ -260,9 +262,9 @@ LEADS = [
     dict(n=1, art=art_parade, place="New York", beat="Weather", region="N. AMERICA", tagk="OFFICIAL",
          head="Macy's 100th Thanksgiving parade postponed",
          body="A nor'easter with 60 mph gusts forced Macy's to move its centenary parade to Saturday \u2014 the first postponement in 100 years.",
-         why="Saturday start 8:30 a.m.; safety first, says Macy's.",
+         why="Saturday, 8:30 a.m. start.",
          src="AP \u00b7 NBC NEWS"),
-    dict(n=2, art=art_memorial, place="Mumbai", beat="Remembrance", region="ASIA", tagk="OFFICIAL",
+    dict(n=2, art=art_memorial, place="Mumbai", beat="Remembrance", region="S. ASIA", tagk="OFFICIAL",
          head="India marks 18 years since the 26/11 attacks",
          body="Tributes across India for the 166 killed in 2008, when 10 Lashkar-e-Taiba gunmen besieged Mumbai for some 60 hours.",
          why="Justice is still being pursued.",
@@ -275,7 +277,7 @@ LEADS = [
 ]
 
 LX = [18, 350, 682]
-LY, LW, LH, ART = 324, 324, 278, 118
+LY, LW, LH, ART = 324, 324, 258, 104
 for i, lead in enumerate(LEADS):
     x = LX[i]
     pg.im.paste(lead["art"](LW, ART), (x, LY))
@@ -296,12 +298,12 @@ for i, lead in enumerate(LEADS):
         pg.g.line([x + LW + 4, LY, x + LW + 4, LY + LH], fill=RULE, width=1)
 pg.line(18, LY + LH + 6, PAGE_W - 36, INK, 1)
 
-# ------------------------------------------------------------------ the grid of eight
+# ------------------------------------------------------------------ the grid of ten
 GRID = [
     dict(n=4, place="Ras Tanura", beat="War", region="MID. EAST", tagk="CLAIM",
          chip="4 DOWNED", chipbg=(30, 34, 44), chipfg=(240, 180, 90),
          head="Houthis say they hit the Ras Tanura refinery",
-         body="Air defences downed 4 drones over the plant; NASA imagery shows black smoke."),
+         body="Air defences downed 4 drones over the plant; satellite imagery shows black smoke."),
     dict(n=5, place="Ukraine", beat="War", region="EUROPE", tagk="REPORTED",
          chip="5 REGIONS", chipbg=(30, 34, 44), chipfg=(240, 180, 90),
          head="Russian strikes cut power across five regions",
@@ -317,41 +319,50 @@ GRID = [
     dict(n=8, place="Moscow", beat="War", region="EUROPE", tagk="REPORTED",
          chip="490,334", chipbg=(240, 234, 222), chipfg=DARKRED,
          head="Leaked data put Russian war dead near 500,000",
-         body="BBC and Mediazona analysed hacked records naming 490,334 dead; toll may reach 700,000."),
+         body="BBC and Mediazona analysed hacked records naming 490,334 dead; toll may hit 700,000."),
     dict(n=9, place="Honiara", beat="Diplomacy", region="OCEANIA", tagk="OFFICIAL",
          chip="A$740M", chipbg=(232, 240, 238), chipfg=TEAL,
          head="Solomons sign security pact with Australia",
-         body="Australia is now the primary security partner: A$740m over 10 years, no foreign bases."),
-    dict(n=10, place="Tiangong", beat="Space", region="ASIA", tagk="OFFICIAL",
+         body="Australia becomes the primary security partner: A$740m over 10 years, no bases."),
+    dict(n=10, place="Tiangong", beat="Space", region="E. ASIA", tagk="OFFICIAL",
          chip="DOCKED", chipbg=(30, 30, 58), chipfg=(240, 200, 90),
          head="Shenzhou-24 docks; first Pakistani in orbit",
-         body="Zeeshan Ali, 40, starts a week of experiments aboard with Tang Hongbo and Wu Yi."),
+         body="Zeeshan Ali, 40, starts a week of experiments with Tang Hongbo and Wu Yi."),
     dict(n=11, place="Washington", beat="Trade", region="N. AMERICA", tagk="OFFICIAL",
          chip="14 HIT", chipbg=(232, 240, 238), chipfg=TEAL,
          head="US proposes new tariffs on 14 trading partners",
-         body="An 8-month Section 301 probe of 16 partners: China 20%; Mexico and Norway spared."),
+         body="An 8-month Section 301 probe of 16 partners: China 20%; Mexico, Norway spared."),
+    dict(n=12, place="Hormuz", beat="Sea lanes", region="MID. EAST", tagk="REPORTED",
+         chip="2 AFIRE", chipbg=(30, 34, 44), chipfg=(240, 180, 90),
+         head="Two tankers hit naval mines in the Strait of Hormuz",
+         body="Iran says two 'rogue' oil tankers struck mines and caught fire in the strait."),
+    dict(n=13, place="Dhaka", beat="Labour", region="S. ASIA", tagk="CONFIRMED",
+         chip="+36%", chipbg=(232, 240, 238), chipfg=TEAL,
+         head="Bangladesh lifts garment minimum wage by 36%",
+         body="Wage board sets Tk 17,000 a month, up from Tk 12,500, after weeks of protests."),
 ]
 
-GY, GW, GH = 618, 241, 100
+GY, GW, GH = 598, 191, 98
 for idx, m in enumerate(GRID):
-    col, row = idx % 4, idx // 4
+    col, row = idx % 5, idx // 5
     x = 18 + col * (GW + 8)
     y = GY + row * (GH + 10)
-    pg.box(x, y, GW, 34, m["chipbg"])
-    pg.txt(x + 8, y + 7, m["chip"], F(SERIF_B, 17), m["chipfg"])
-    pg.pill(x + GW - 76, y + 9, m["tagk"], m["tagk"])
-    pg.badge(x + 2, y + 40, m["n"], REGION_INK[m["region"]], r=9)
-    pg.kick(x + 26, y + 43, m["place"], m["beat"], m["region"])
-    ty = pg.para(x + 2, y + 58, m["head"], F(SERIF_B, 13), INK, GW - 4, lead=1.12)
-    pg.para(x + 2, ty + 1, m["body"], F(SANS, 9), BODY, GW - 4, lead=1.18)
-    if col < 3:
+    pg.box(x, y, GW, 28, m["chipbg"])
+    pg.txt(x + 8, y + 5, m["chip"], F(SERIF_B, 15), m["chipfg"])
+    _pw = pg.wide(m["tagk"], F(SANS_B, 10)) + 12
+    pg.pill(x + GW - _pw - 4, y + 6, m["tagk"], m["tagk"])
+    pg.badge(x + 2, y + 33, m["n"], REGION_INK[m["region"]], r=8)
+    pg.kick(x + 24, y + 36, m["place"], m["beat"], m["region"])
+    ty = pg.para(x + 2, y + 50, m["head"], F(SERIF_B, 12), INK, GW - 4, lead=1.12)
+    pg.para(x + 2, ty + 1, m["body"], F(SANS, 8), BODY, GW - 4, lead=1.18)
+    if col < 4:
         pg.g.line([x + GW + 4, y, x + GW + 4, y + GH], fill=RULE, width=1)
-pg.line(18, GY + 2 * GH + 16, PAGE_W - 36, RULE, 1)
+pg.line(18, GY + 2 * GH + 12, PAGE_W - 36, RULE, 1)
 
 
 # ------------------------------------------------------------------ map + index
-BY = GY + 2 * GH + 26  # 844
-pg.txt(18, BY, "WHERE IT HAPPENED \u2014 PINS 1\u201311", F(SANS_B, 10), DARKRED)
+BY = GY + 2 * GH + 26  # 820
+pg.txt(18, BY, "WHERE IT HAPPENED \u2014 PINS 1\u201313", F(SANS_B, 10), DARKRED)
 
 DOTS = [
     "                                                                                                    ",
@@ -383,7 +394,8 @@ for r, rowtxt in enumerate(DOTS):
             pg.g.ellipse([MX + c * PITCH, MY0 + r * PITCH, MX + c * PITCH + 2, MY0 + r * PITCH + 2],
                          fill=(178, 172, 156))
 PINS = {1: (24, 5), 2: (74, 9), 3: (47, 4), 4: (60, 9), 5: (55, 4), 6: (56, 7),
-        7: (54, 3), 8: (58, 3), 9: (95, 15), 10: (79, 6), 11: (23, 5)}
+        7: (54, 3), 8: (58, 3), 9: (95, 15), 10: (79, 6), 11: (20, 6),
+        12: (62, 8), 13: (73, 8)}
 for n, (c, r) in PINS.items():
     px, py = MX + c * PITCH, MY0 + r * PITCH
     pg.g.ellipse([px - 6, py - 6, px + 7, py + 7], fill=RED)
@@ -391,8 +403,9 @@ for n, (c, r) in PINS.items():
     s = str(n)
     pg.txt(px - pg.wide(s, f) / 2 + 0.5, py - 4, s, f, (255, 255, 255))
 
-LEGEND = [("EUROPE", 5), ("N. AMERICA", 7), ("AFRICA", 3), ("ASIA", 9),
-          ("MID. EAST", 6), ("OCEANIA", 1), ("S. AMERICA", 2), ("WORLD & SPACE", 1)]
+LEGEND = [("S. ASIA", 9), ("N. AMERICA", 8), ("EUROPE", 6), ("MID. EAST", 6),
+          ("AFRICA", 4), ("E. ASIA", 3), ("S. AMERICA", 2), ("OCEANIA", 1),
+          ("WORLD & SPACE", 1)]
 lx, ly = 18, BY + 88
 for name, v in LEGEND:
     pg.box(lx, ly + 2, 7, 7, REGION_INK[name])
@@ -408,11 +421,9 @@ pg.txt(18, ly + 25, "REPORTED = one outlet's reporting \u00b7 CLAIM = one side's
        F(SANS, 8), GREY)
 
 AX = 336
-pg.txt(AX, BY, "ALSO ON THURSDAY \u2014 23 MORE STORIES, NUMBERED AND COLOUR-MATCHED BY REGION",
+pg.txt(AX, BY, "ALSO ON THURSDAY \u2014 STORIES 14\u201340, COLOUR-MATCHED BY REGION",
        F(SANS_B, 10), DARKRED)
 INDEX = [
-    (12, "MID. EAST", "Hormuz: two tankers hit naval mines and catch fire (Reuters)"),
-    (13, "ASIA", "Dhaka: garment minimum wage up 36% to Tk 17,000 (AP)"),
     (14, "N. AMERICA", "Washington: weekly jobless claims fall again (Reuters)"),
     (15, "N. AMERICA", "New York: Nvidia sell-off drags S&P \u22120.3%, Nasdaq \u22120.6% (Reuters)"),
     (16, "EUROPE", "Brussels: EU sets quotas on Chinese hybrid cars (Reuters)"),
@@ -421,23 +432,29 @@ INDEX = [
     (19, "MID. EAST", "Baghdad: Saudi national jailed 45 years in Iraq (Reuters)"),
     (20, "AFRICA", "Cairo: fuel tanker crash kills at least 31 (AP)"),
     (21, "N. AMERICA", "Gulf of Mexico: search for six aboard crashed plane (AP)"),
-    (22, "ASIA", "Islamabad: PIA shifts UK flights to its own 777s (Reuters)"),
-    (23, "ASIA", "India: Suryavanshi, 15, smashes 204 off 53 balls (Cricinfo)"),
-    (24, "ASIA", "India: IITs add 6,900 seats in robotics, AI, space (Govt)"),
-    (25, "ASIA", "Shanghai: party chief Chen Jining under investigation (Reuters)"),
+    (22, "S. ASIA", "Islamabad: PIA shifts UK flights to its own 777s (Reuters)"),
+    (23, "S. ASIA", "India: Suryavanshi, 15, smashes 204 off 53 balls (Cricinfo)"),
+    (24, "S. ASIA", "India: IITs add 6,900 seats in robotics, AI, space (Govt)"),
+    (25, "E. ASIA", "Shanghai: party chief Chen Jining under investigation (Reuters)"),
     (26, "WORLD & SPACE", "Dimorphos: ESA's Hera reveals the DART crater (ESA)"),
     (27, "S. AMERICA", "Brazil: Wolbachia mosquitoes cut virus infections 68% (Study)"),
-    (28, "ASIA", "Kuala Lumpur: Malaysia sues Google for RM600m (Reuters)"),
+    (28, "S. ASIA", "Kuala Lumpur: Malaysia sues Google for RM600m (Reuters)"),
     (29, "AFRICA", "Cameroon: elephants kill a Swiss tourist, injure others (AP)"),
     (30, "N. AMERICA", "Iowa: Army blows up 5 tonnes of lead explosives (AP)"),
     (31, "MID. EAST", "Hodeidah: coalition strikes after Houthi attacks (Reuters)"),
     (32, "MID. EAST", "Gaza: UN says staff sacked on unfounded claims (Guardian)"),
-    (33, "ASIA", "New Delhi: India marks 77th Constitution Day (PTI)"),
+    (33, "S. ASIA", "New Delhi: India marks 77th Constitution Day (PTI)"),
     (34, "N. AMERICA", "Washington: America marks Thanksgiving Day (AP)"),
+    (35, "AFRICA", "Kinshasa: Ebola cases pass 12,000 \u2014 5,904 dead (Reuters)"),
+    (36, "E. ASIA", "Seoul: Bank of Korea raises rates to 3.25% (Reuters)"),
+    (37, "S. ASIA", "Bangkok: refinery blast injures nine, three critical (AP)"),
+    (38, "S. ASIA", "Bogor: gold-mine flood toll reaches 16, 10 missing (AP)"),
+    (39, "N. AMERICA", "Miami: FedEx cargo jet overruns the runway (NYT)"),
+    (40, "EUROPE", "El Hierro: 1,990 migrants arrive in a record day (Independent)"),
 ]
 COLW = 334
 for i, (n, region, txt) in enumerate(INDEX):
-    col, row = i // 12, i % 12
+    col, row = i // 14, i % 14
     x = AX + col * COLW
     y = BY + 16 + row * 9
     pg.box(x, y + 1, 4, 7, REGION_INK[region])
@@ -445,15 +462,19 @@ for i, (n, region, txt) in enumerate(INDEX):
     pg.txt(x + 26, y, txt, F(SANS, 8), BODY)
 
 # ------------------------------------------------------------------ date check + footer
-FY = 994
-pg.line(18, FY - 8, PAGE_W - 36, INK, 1)
+FY = 978
+pg.line(18, FY - 6, PAGE_W - 36, INK, 1)
+pg.box(18, FY, PAGE_W - 36, 30, SHADE)
 pg.box(18, FY, 102, 15, RED)
 pg.txt(26, FY + 2, "DATE CHECK", F(SANS_B, 10), (255, 255, 255))
-pg.txt(128, FY + 2,
-       "Left out as other days' news: Shenzhou-24's launch (Tue 25 Nov) \u2014 today is the docking \u00b7 Not yet: the parade itself, moved to Saturday 28 Nov.",
-       F(SANS, 9), BODY)
+pg.txt(128, FY + 3,
+       "Not 26 November: Nvidia reinstates Jensen Huang (24 Nov) \u00b7 COP31 ends without a pact (22 Nov) \u00b7 Belgium strike grounds flights (23 Nov)",
+       F(SANS, 8), BODY)
+pg.txt(128, FY + 16,
+       "US shelves Russia business-deal peace plan (25 Nov) \u00b7 Shenzhou-24's launch (25 Nov) \u2014 today is the docking \u00b7 The parade itself: now Saturday 28 Nov",
+       F(SANS, 8), BODY)
 pg.txt(18, 1013,
-       "Every story happened, or was first reported, on Thursday 26 November 2026. Sources: Reuters, AP, AFP, PTI, BBC, FIDE, ESA. Original vector art, drawn for this page.",
+       "Every story happened, or was first reported, on Thursday 26 November 2026 \u00b7 Sources are named on each story \u00b7 Original vector art, drawn for this page",
        F(SANS, 8), GREY)
 
 pg.im.save(TARGET, optimize=True)
